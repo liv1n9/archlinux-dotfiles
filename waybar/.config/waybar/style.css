@@ -1,0 +1,133 @@
+/* Màu sắc chủ đạo */
+@define-color bg-dark #1a1b26; /* Nền tối */
+@define-color bg-module #24283b; /* Nền các module */
+@define-color text-light #c0caf5; /* Chữ trắng xám */
+@define-color aqua-main #00accf; /* Aqua đậm */
+@define-color aqua-main-dark #008ca8; /* Aqua đậm - tối */
+@define-color aqua-light #00ffff; /* Aqua sáng (Cyan) */
+@define-color aqua-light-dark #009494; /* Aqua sáng (Cyan) - tối */
+@define-color aqua-light-secondary #aaffff; /* Aqua sáng (Cyan) - sáng */
+@define-color alert #f7768e; /* Đỏ cảnh báo */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", sans-serif;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+window#waybar {
+    background-color: transparent;
+    color: @text-light;
+    border-radius: 8;
+}
+
+/* Kiểu dáng chung cho tất cả các module */
+#workspaces,
+#memory,
+#cpu,
+#pulseaudio,
+#backlight,
+#clock,
+#custom-weather,
+#network,
+#bluetooth,
+#battery,
+#custom-clipboard,
+#custom-docker,
+#custom-power {
+    background-color: @bg-module;
+    color: @text-light;
+    border-radius: 8px;
+    padding: 0 12px;
+    margin: 2px 2px;
+    box-shadow: 0 0 2px @aqua-main-dark;
+}
+
+#workspaces {
+    background-color: @aqua-main;
+    color: @text-light;
+}
+/* --- TRÁI --- */
+#workspaces button {
+    color: @aqua-light-secondary;
+    border-radius: 0px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button.active {
+    color: @bg-dark;
+    background-color: @aqua-light;
+    box-shadow: 0 0 4px @aqua-light;
+}
+
+#workspaces button:hover {
+    background-color: @aqua-light;
+    color: @aqua-light-dark;
+    box-shadow: 0 0 4px @aqua-light;
+}
+
+#memory { color: @aqua-light; }
+#cpu { color: @aqua-main; }
+#pulseaudio { color: @aqua-light-dark; }
+#backlight { color: @aqua-light-secondary; }
+
+/* --- GIỮA --- */
+#clock {
+    /*color: @aqua-light;*/
+    padding: 0 16px;
+    background-color: @aqua-main;
+    color: @bg-dark;
+    font-weight: bold;
+}
+
+#custom-weather {
+    color: @text-light;
+}
+
+/* --- PHẢI --- */
+#network { color: @aqua-light; }
+#bluetooth { color: @aqua-main; }
+#battery { color: @aqua-light-secondary; }
+
+#battery.charging { color: #9ece6a; }
+#battery.warning:not(.charging) { color: #e0af68; }
+#battery.critical:not(.charging) {
+    background-color: @alert;
+    color: @bg-dark;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#custom-clipboard {
+    color: @aqua-light;
+    font-size: 12px;
+}
+
+#custom-docker {
+    color: @aqua-main;
+    font-size: 20px;
+}
+
+#custom-power {
+    background-color: @aqua-main;
+    color: @bg-dark;
+    font-size: 16px;
+}
+
+#custom-power:hover {
+    background-color: @alert;
+    box-shadow: 0 0 8px @alert;
+}
+
+/* Hiệu ứng nhấp nháy cho pin yếu */
+@keyframes blink {
+    to {
+        background-color: @bg-module;
+        color: @alert;
+    }
+}

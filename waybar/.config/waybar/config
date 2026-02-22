@@ -1,0 +1,122 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 2,
+    "margin-top": 4,
+    "margin-left": 8,
+    "margin-right": 8,
+    "modules-left": ["niri/workspaces", "memory", "cpu", "pulseaudio", "backlight"],
+    "modules-center": ["clock", "custom/weather"],
+    "modules-right": ["network", "bluetooth", "battery", "custom/clipboard", "custom/docker", "custom/power"],
+
+    // --- TRÁI ---
+    "niri/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "focused": "󰪥",
+            "active": "󰄯",
+            "default": "󰄰"
+        },
+        "all-outputs": false, // Set to true to show all workspaces on all bars
+        "disable-click": false
+    },
+    "memory": {
+        "interval": 5,
+        "format": "󰍛 {}%",
+        "on-click": "kitty --class os_tui -e btop"
+    },
+    "cpu": {
+        "interval": 5,
+        "format": "󰘚 {usage}%",
+        "on-click": "kitty --class os_tui -e btop"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰸈 Muted",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "kitty --class pulseaudio_tui -e pulsemixer",
+        "scroll-step": 2
+    },
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon} {percent}%",
+        "format-icons": ["󰃜", "󰃞", "󰃟", "󰃠"],
+        "on-scroll-up": "brightnessctl set +2%",
+        "on-scroll-down": "brightnessctl set 2%-",
+        "on-click": "brightnessctl set 64%"
+    },
+
+    // --- GIỮA ---
+    "clock": {
+        "format": "󱑒 {0:%H:%M}, 󰸘 {0:%a, %d/%m/%y}",
+        "tooltip-format": "<tt><big>{calendar}</big></tt>",
+        "calendar": {
+            "mode": "month",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#00b4d8'><b>{}</b></span>",
+                "days": "<span color='#e0def4'>{}</span>",
+                "weeks": "<span color='#90e0ef'><b>W{}</b></span>",
+                "weekdays": "<span color='#00b4d8'><b>{}</b></span>",
+                "today": "<span color='#00ffff'><b><u>{}</u></b></span>"
+            }
+        },
+        "on-click": "kitty --class calendar_tui -e calcurse"
+    },
+    "custom/weather": {
+        "exec": "curl -s 'https://wttr.in/?format=1'",
+        "interval": 1800,
+        "format": "{}",
+        "tooltip": false
+    },
+
+    // --- PHẢI ---
+    "network": {
+        "format-wifi": "{icon} {essid}",
+        "format-ethernet": "󰈀 {essid}",
+        "format-disconnected": "󰲛 Disconnected",
+        "format-disabled": "✈ Airplane Mode",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "format-icons": [ "󰤯", "󰤟", "󰤢", "󰤥", "󰤨" ],
+        "on-click": "kitty --class network_tui -e impala",
+        "on-click-right": "sh -c 'nmcli radio wifi | grep -q enabled && nmcli radio wifi off || nmcli radio wifi on'"
+    },
+    "bluetooth": {
+        "format": "󰂯 {status}",
+        "format-connected": " {device_alias}",
+        "format-off": "󰂲 Off",
+        "format-disabled": "󰂲 Disabled",
+        "on-click": "kitty --class bluetooth_tui -e bluetuith",
+        "on-click-right": "sh -c 'rfkill toggle bluetooth'"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-icons": ["", "", "", "", ""],
+        "on-click": "xfce4-power-manager-settings"
+    },
+    "custom/clipboard": {
+        "format": "󱉥",
+        "tooltip": true,
+        "tooltip-format": "Clipboard History",
+        "on-click": "copyq toggle",
+        "on-click-right": "copyq menu"
+    },
+    "custom/docker": {
+        "format": "󰡨",
+        "on-click": "kitty --class docker_tui -e lazydocker",
+    },
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip": false,
+        "on-click": "~/.config/waybar/script/fuzzel-power.sh"
+    }
+}
